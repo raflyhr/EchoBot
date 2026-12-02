@@ -1,7 +1,10 @@
 import 'dart:convert';
 import 'package:abot_client/config/abot_config.dart';
 import 'package:abot_client/screens/chat_screen.dart';
+import 'package:abot_client/screens/splash_screen.dart';
 import 'package:abot_client/services/abot_service.dart';
+import 'package:abot_client/widgets/ecobot_logo.dart';
+import 'package:abot_client/widgets/welcome_hero.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -78,7 +81,8 @@ void main() {
             'timestamp': '2026-12-02 11:22:00',
             'message': 'OK',
             'input': input,
-            'response': 'Vibe coding itu gaya ngoding dibantu AI!',
+            'response':
+                'Jika MQ-135 > 1000 ADC, kipas, servo (-90°), dan buzzer aktif paksa.',
           }),
           200,
         );
@@ -97,19 +101,50 @@ void main() {
         ),
       );
 
-      expect(find.text('Hai, aku abot!'), findsOneWidget);
-      expect(find.text('Apa itu vibe coding?'), findsOneWidget);
+      expect(find.text('Hai, aku EcoBot!'), findsOneWidget);
+      expect(find.text('Apa itu EcoBot?'), findsOneWidget);
+      expect(find.text('Cara kerja fail-safe?'), findsOneWidget);
+      expect(composerQuickPrompts, hasLength(8));
 
-      await tester.enterText(find.byType(TextField), 'Apa itu vibe coding?');
+      await tester.enterText(
+        find.byType(TextField),
+        'Cara kerja fail-safe?',
+      );
       await tester.pump();
       await tester.tap(find.byTooltip('Kirim Pesan'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Apa itu vibe coding?'), findsOneWidget);
+      expect(find.text('Cara kerja fail-safe?'), findsWidgets);
       expect(
-        find.text('Vibe coding itu gaya ngoding dibantu AI!'),
+        find.text(
+          'Jika MQ-135 > 1000 ADC, kipas, servo (-90°), dan buzzer aktif paksa.',
+        ),
         findsOneWidget,
       );
+    });
+  });
+
+  group('SplashScreen', () {
+    testWidgets('menampilkan logo EcoBot dan memanggil onFinished setelah selesai', (
+      tester,
+    ) async {
+      var finished = false;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SplashScreen(
+            duration: const Duration(milliseconds: 500),
+            onFinished: () => finished = true,
+          ),
+        ),
+      );
+
+      expect(find.byType(EcoBotLogo), findsOneWidget);
+      expect(find.text('EcoBot'), findsOneWidget);
+      expect(finished, isFalse);
+
+      await tester.pump(const Duration(milliseconds: 550));
+      expect(finished, isTrue);
     });
   });
 }

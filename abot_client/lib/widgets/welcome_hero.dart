@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ecobot_logo.dart';
 
 /// Item prompt cepat yang sesuai dengan basis pengetahuan `data.json`.
 class QuickPromptItem {
@@ -13,37 +14,81 @@ class QuickPromptItem {
   });
 }
 
-/// Daftar pertanyaan populer untuk memudahkan pengguna memulai obrolan.
+/// Daftar pertanyaan singkat pada tampilan awal.
 const List<QuickPromptItem> defaultQuickPrompts = [
   QuickPromptItem(
-    category: 'Sapaan',
-    prompt: 'Halo, apa kabar?',
-    icon: Icons.waving_hand_rounded,
+    category: 'Ringkasan',
+    prompt: 'Apa itu EcoBot?',
+    icon: Icons.memory_rounded,
   ),
   QuickPromptItem(
-    category: 'Konsep',
-    prompt: 'Apa itu vibe coding?',
-    icon: Icons.auto_awesome_rounded,
+    category: 'Suhu & RH',
+    prompt: 'Fungsi DHT11?',
+    icon: Icons.thermostat_rounded,
   ),
   QuickPromptItem(
-    category: 'Tools AI',
-    prompt: 'Tools untuk vibe coding apa aja?',
-    icon: Icons.build_circle_rounded,
+    category: 'Display',
+    prompt: 'Fungsi OLED?',
+    icon: Icons.monitor_rounded,
   ),
   QuickPromptItem(
-    category: 'Editor',
-    prompt: 'Apa itu Cursor?',
-    icon: Icons.code_rounded,
+    category: 'Aktuator',
+    prompt: 'Servo & relay?',
+    icon: Icons.settings_input_component_rounded,
   ),
   QuickPromptItem(
-    category: 'Prompting',
-    prompt: 'Cara bikin prompt coding yang bagus',
-    icon: Icons.tips_and_updates_rounded,
+    category: 'Arsitektur',
+    prompt: 'Kenapa dual-core?',
+    icon: Icons.speed_rounded,
   ),
   QuickPromptItem(
-    category: 'Produktivitas',
-    prompt: 'Tips fokus saat ngoding',
-    icon: Icons.bolt_rounded,
+    category: 'Suara & AI',
+    prompt: 'Asisten AI?',
+    icon: Icons.record_voice_over_rounded,
+  ),
+];
+
+/// Daftar 8 rekomendasi pertanyaan singkat di atas kolom chat.
+const List<QuickPromptItem> composerQuickPrompts = [
+  QuickPromptItem(
+    category: 'Keamanan',
+    prompt: 'Cara kerja fail-safe?',
+    icon: Icons.shield_rounded,
+  ),
+  QuickPromptItem(
+    category: 'Hardware',
+    prompt: 'Pin ESP32-S3?',
+    icon: Icons.developer_board_rounded,
+  ),
+  QuickPromptItem(
+    category: 'Sensor Gas',
+    prompt: 'Fungsi MQ-135?',
+    icon: Icons.air_rounded,
+  ),
+  QuickPromptItem(
+    category: 'Cahaya',
+    prompt: 'Lampu adaptif LDR?',
+    icon: Icons.lightbulb_outline_rounded,
+  ),
+  QuickPromptItem(
+    category: 'Threshold',
+    prompt: 'Ambang gas & LDR?',
+    icon: Icons.tune_rounded,
+  ),
+  QuickPromptItem(
+    category: 'Offline',
+    prompt: 'Jika Wi-Fi putus?',
+    icon: Icons.wifi_off_rounded,
+  ),
+  QuickPromptItem(
+    category: 'Cloud',
+    prompt: 'Sync Firebase?',
+    icon: Icons.cloud_sync_rounded,
+  ),
+  QuickPromptItem(
+    category: 'Komponen',
+    prompt: 'Biaya komponen?',
+    icon: Icons.receipt_long_rounded,
   ),
 ];
 
@@ -71,33 +116,10 @@ class WelcomeHero extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                width: 82,
-                height: 82,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF4F46E5), Color(0xFF06B6D4)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF6366F1).withValues(alpha: 0.35),
-                      blurRadius: 28,
-                      spreadRadius: 2,
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.smart_toy_rounded,
-                  color: Colors.white,
-                  size: 40,
-                ),
-              ),
+              const EcoBotLogo(size: 82, showGlow: true),
               const SizedBox(height: 20),
               Text(
-                'Hai, aku abot!',
+                'Hai, aku EcoBot!',
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.5,
@@ -106,7 +128,7 @@ class WelcomeHero extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Asisten chatbot Q&A untuk percakapan ringan, vibe coding, dan rekomendasi tools AI coding.',
+                'Asisten pintar untuk sistem otomasi fail-safe kualitas udara & pencahayaan adaptif berbasis ESP32-S3.',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
                   height: 1.5,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/chat_message.dart';
+import 'ecobot_logo.dart';
 
 /// Widget gelembung pesan untuk user, bot `abot`, maupun pesan error.
 class ChatBubble extends StatelessWidget {
@@ -145,26 +146,22 @@ class ChatBubble extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Container(
-          width: 34,
-          height: 34,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: isError
-                ? null
-                : const LinearGradient(
-                    colors: [Color(0xFF6366F1), Color(0xFF06B6D4)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-            color: isError ? theme.colorScheme.errorContainer : null,
-          ),
-          child: Icon(
-            isError ? Icons.warning_amber_rounded : Icons.smart_toy_rounded,
-            color: isError ? theme.colorScheme.error : Colors.white,
-            size: 18,
-          ),
-        ),
+        if (isError)
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: theme.colorScheme.errorContainer,
+            ),
+            child: Icon(
+              Icons.warning_amber_rounded,
+              color: theme.colorScheme.error,
+              size: 18,
+            ),
+          )
+        else
+          const EcoBotLogo(size: 34),
         const SizedBox(width: 10),
         Flexible(
           child: ConstrainedBox(
