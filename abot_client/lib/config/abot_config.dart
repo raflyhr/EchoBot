@@ -37,6 +37,13 @@ class AbotConfig {
 
   /// Menentukan URL default yang sesuai dengan platform saat ini.
   factory AbotConfig.defaults() {
+    if (kIsWeb && Uri.base.host.isNotEmpty) {
+      final scheme = Uri.base.scheme.isNotEmpty ? Uri.base.scheme : 'http';
+      return AbotConfig(
+        endpointUrl: '$scheme://${Uri.base.host}:8000/index.php',
+        apiKey: defaultApiKey,
+      );
+    }
     final bool isAndroid =
         !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     return AbotConfig(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/chat_screen.dart';
+import 'screens/splash_screen.dart';
 
 void main() {
   runApp(const AbotApp());
@@ -15,6 +16,7 @@ class AbotApp extends StatefulWidget {
 
 class _AbotAppState extends State<AbotApp> {
   ThemeMode _themeMode = ThemeMode.dark;
+  bool _showSplash = true;
 
   void _toggleTheme() {
     setState(() {
@@ -37,7 +39,7 @@ class _AbotAppState extends State<AbotApp> {
     );
 
     return MaterialApp(
-      title: 'abot Assistant',
+      title: 'EcoBot Assistant',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
       theme: ThemeData(
@@ -50,9 +52,32 @@ class _AbotAppState extends State<AbotApp> {
         colorScheme: darkScheme,
         scaffoldBackgroundColor: const Color(0xFF0B0F19),
       ),
-      home: ChatScreen(
-        isDarkMode: _themeMode == ThemeMode.dark,
-        onToggleTheme: _toggleTheme,
+      home: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 520),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) {
+          return FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.97, end: 1.0).animate(animation),
+              child: child,
+            ),
+          );
+        },
+        child: _showSplash
+            ? SplashScreen(
+                key: const ValueKey('splash'),
+                onFinished: () {
+                  if (!mounted) return;
+                  setState(() => _showSplash = false);
+                },
+              )
+            : ChatScreen(
+                key: const ValueKey('chat'),
+                isDarkMode: _themeMode == ThemeMode.dark,
+                onToggleTheme: _toggleTheme,
+              ),
       ),
     );
   }

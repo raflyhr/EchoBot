@@ -3,6 +3,7 @@ import '../config/abot_config.dart';
 import '../models/chat_message.dart';
 import '../services/abot_service.dart';
 import '../widgets/chat_bubble.dart';
+import '../widgets/ecobot_logo.dart';
 import '../widgets/settings_sheet.dart';
 import '../widgets/typing_indicator.dart';
 import '../widgets/welcome_hero.dart';
@@ -41,7 +42,7 @@ class _ChatScreenState extends State<ChatScreen> {
   final FocusNode _inputFocusNode = FocusNode();
 
   bool _isSending = false;
-  bool _showQuickBar = false;
+  bool _showQuickBar = true;
   _ConnectionState _connectionState = _ConnectionState.checking;
 
   @override
@@ -175,7 +176,6 @@ class _ChatScreenState extends State<ChatScreen> {
     if (_messages.isEmpty) return;
     setState(() {
       _messages.clear();
-      _showQuickBar = false;
     });
   }
 
@@ -228,7 +228,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             },
                           ),
                   ),
-                  if (_messages.isNotEmpty && _showQuickBar)
+                  if (_showQuickBar)
                     _buildQuickPromptStrip(theme, isDark),
                   _buildComposer(theme, isDark),
                 ],
@@ -265,29 +265,16 @@ class _ChatScreenState extends State<ChatScreen> {
       titleSpacing: 16,
       title: Row(
         children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              gradient: const LinearGradient(
-                colors: [Color(0xFF4F46E5), Color(0xFF06B6D4)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
-            child: const Icon(
-              Icons.smart_toy_rounded,
-              color: Colors.white,
-              size: 20,
-            ),
+          EcoBotLogo(
+            size: 38,
+            borderRadius: BorderRadius.circular(12),
           ),
           const SizedBox(width: 12),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'abot Assistant',
+                'EcoBot Assistant',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
               InkWell(
@@ -321,17 +308,16 @@ class _ChatScreenState extends State<ChatScreen> {
         ],
       ),
       actions: [
-        if (_messages.isNotEmpty)
-          IconButton(
-            tooltip: 'Saran Pertanyaan',
-            onPressed: () => setState(() => _showQuickBar = !_showQuickBar),
-            icon: Icon(
-              _showQuickBar
-                  ? Icons.tips_and_updates_rounded
-                  : Icons.tips_and_updates_outlined,
-              color: _showQuickBar ? theme.colorScheme.primary : null,
-            ),
+        IconButton(
+          tooltip: 'Tombol Pertanyaan Cepat',
+          onPressed: () => setState(() => _showQuickBar = !_showQuickBar),
+          icon: Icon(
+            _showQuickBar
+                ? Icons.tips_and_updates_rounded
+                : Icons.tips_and_updates_outlined,
+            color: _showQuickBar ? theme.colorScheme.primary : null,
           ),
+        ),
         IconButton(
           tooltip: widget.isDarkMode ? 'Mode Terang' : 'Mode Gelap',
           onPressed: widget.onToggleTheme,
@@ -358,27 +344,35 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Widget _buildQuickPromptStrip(ThemeData theme, bool isDark) {
-    return SizedBox(
-      height: 44,
-      child: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        scrollDirection: Axis.horizontal,
-        itemCount: defaultQuickPrompts.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
-        itemBuilder: (context, index) {
-          final item = defaultQuickPrompts[index];
-          return ActionChip(
-            avatar: Icon(item.icon, size: 16, color: theme.colorScheme.primary),
-            label: Text(item.prompt, style: const TextStyle(fontSize: 12.5)),
-            backgroundColor: isDark ? const Color(0xFF171D2F) : Colors.white,
-            side: BorderSide(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.1)
-                  : Colors.black.withValues(alpha: 0.08),
-            ),
-            onPressed: _isSending ? null : () => _sendPrompt(item.prompt),
-          );
-        },
+    const prompts = composerQuickPrompts;
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: SizedBox(
+        height: 44,
+        child: ListView.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          scrollDirection: Axis.horizontal,
+          itemCount: prompts.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (context, index) {
+            final item = prompts[index];
+            return ActionChip(
+              avatar: Icon(item.icon, size: 16, color: theme.colorScheme.primary),
+              label: Text(item.prompt, style: const TextStyle(fontSize: 12.5)),
+              backgroundColor: isDark ? const Color(0xFF171D2F) : Colors.white,
+              side: BorderSide(
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.1)
+                    : Colors.black.withValues(alpha: 0.08),
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              onPressed: _isSending ? null : () => _sendPrompt(item.prompt),
+            );
+          },
+        ),
       ),
     );
   }
@@ -417,7 +411,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 minLines: 1,
                 maxLines: 4,
                 decoration: InputDecoration(
-                  hintText: 'Tulis pertanyaan untuk abot...',
+                  hintText: 'Tulis pertanyaan untuk EcoBot...',
                   hintStyle: TextStyle(
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
                   ),

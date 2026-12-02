@@ -110,7 +110,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                 Icon(Icons.tune_rounded, color: theme.colorScheme.primary),
                 const SizedBox(width: 10),
                 Text(
-                  'Pengaturan Server abot',
+                  'Pengaturan Server EcoBot',
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),

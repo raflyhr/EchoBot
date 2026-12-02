@@ -1,6 +1,6 @@
 {
-    "name": "abot_client",
-    "short_name": "abot_client",
+    "name": "EcoBot",
+    "short_name": "EcoBot",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

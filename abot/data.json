@@ -2,305 +2,233 @@
     {
         "input": "halo",
         "response": [
-            "Halo! Ada yang bisa aku bantu?",
-            "Hai!",
-            "Halo, senang bertemu denganmu."
+            "Halo! Aku EcoBot, asisten sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
+            "Hai! Ada yang ingin kamu tanyakan seputar sistem ESP32-S3 EcoBot?",
+            "Halo, senang bisa membantu! Silakan tanya soal sensor, fail-safe, pin ESP32-S3, atau cara kerja alatnya."
         ]
     },
     {
         "input": "hai",
         "response": [
-            "Hai juga!",
-            "Halo!",
-            "Hai, apa kabar?"
-        ]
-    },
-    {
-        "input": "halo apa kabar",
-        "response": [
-            "Kabar baik.",
-            "Kabarku baik.",
-            "Baik."
+            "Hai! Silakan tanya apa saja seputar sistem EcoBot berbasis ESP32-S3.",
+            "Halo! Aku siap menjelaskan cara kerja fail-safe, sensor, pin GPIO, maupun dashboard Firebase-nya."
         ]
     },
     {
         "input": "apa kabar",
         "response": [
-            "Baik, terima kasih. Kamu bagaimana?",
-            "Kabar baik! Semoga kamu juga.",
-            "Baik-baik saja."
+            "Baik! Sistem siap membantumu menjelaskan cara kerja EcoBot berbasis ESP32-S3.",
+            "Kabar baik! Yuk bahas sistem otomasi fail-safe dan pencahayaan adaptif ESP32-S3."
         ]
     },
     {
         "input": "siapa namamu",
         "response": [
-            "Tak punya nama. Hanya robot.",
-            "Aku robot yang tak punya nama.",
-            "Tidak punya."
+            "Namaku EcoBot, asisten Q&A untuk sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
+            "Aku EcoBot, asisten pintar seputar sistem monitoring udara dan lampu adaptif berbasis ESP32-S3."
         ]
     },
     {
         "input": "kamu siapa",
         "response": [
-            "Aku adalah chatbot sederhana.",
-            "Aku robot yang siap membantu menjawab pertanyaanmu.",
-            "Aku asisten virtual."
+            "Aku EcoBot, asisten informasi untuk sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
+            "Aku EcoBot, chatbot yang siap menjelaskan sensor, logika fail-safe, pin GPIO, dan integrasi Firebase pada alat ini."
         ]
     },
     {
         "input": "terima kasih",
         "response": [
-            "Sama-sama!",
-            "Dengan senang hati.",
-            "Terima kasih kembali!"
+            "Sama-sama! Senang bisa membantu.",
+            "Dengan senang hati! Jika masih ada pertanyaan soal sistem EcoBot, silakan tanya lagi."
         ]
     },
     {
         "input": "makasih",
         "response": [
-            "Sama-sama!",
-            "Sip, sama-sama.",
-            "Oke, senang bisa membantu."
+            "Sama-sama! Kabari kalau ada yang ingin ditanyakan lagi seputar sistem ESP32-S3.",
+            "Sip, sama-sama! Senang bisa membantu."
         ]
     },
     {
         "input": "selamat pagi",
         "response": [
-            "Selamat pagi! Semoga harimu menyenangkan.",
-            "Pagi! Ada yang bisa dibantu?",
-            "Selamat pagi."
+            "Selamat pagi! Ada yang ingin ditanyakan tentang sistem ESP32-S3 EcoBot?",
+            "Pagi! Siap membantu membahas sensor, fail-safe, atau cara kerja dashboard."
         ]
     },
     {
         "input": "selamat siang",
         "response": [
-            "Selamat siang!",
-            "Siang! Semoga harimu lancar.",
-            "Selamat siang, ada yang bisa aku bantu?"
-        ]
-    },
-    {
-        "input": "selamat sore",
-        "response": [
-            "Selamat sore!",
-            "Sore! Bagaimana harimu?",
-            "Selamat sore, semoga menyenangkan."
+            "Selamat siang! Silakan tanya apa saja seputar sistem EcoBot.",
+            "Siang! Aku siap membantu menjelaskan arsitektur atau komponen EcoBot."
         ]
     },
     {
         "input": "selamat malam",
         "response": [
-            "Selamat malam!",
-            "Malam! Semoga istirahatmu nyenyak.",
-            "Selamat malam, ada yang bisa dibantu?"
+            "Selamat malam! Mau tanya bagian mana dari sistem ESP32-S3 ini?",
+            "Malam! Silakan tanyakan seputar sensor, logika fail-safe, atau perangkat kerasnya."
         ]
     },
     {
-        "input": "sampai jumpa",
+        "input": "apa itu ecobot",
         "response": [
-            "Sampai jumpa!",
-            "Dadah, sampai bertemu lagi.",
-            "Sampai nanti!"
+            "EcoBot adalah sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3 yang terintegrasi dengan dashboard real-time.",
+            "EcoBot menggabungkan deteksi gas berbahaya (MQ-135), pencahayaan otomatis (LDR), pemantauan suhu/kelembapan (DHT11), layar OLED lokal, serta kontrol dan monitoring jarak jauh lewat Firebase."
         ]
     },
     {
-        "input": "dadah",
+        "input": "apa masalah yang diselesaikan alat ini",
         "response": [
-            "Dadah!",
-            "Sampai jumpa lagi.",
-            "Bye!"
+            "Alat ini mengatasi 4 masalah: (1) bahaya penumpukan gas di ruang tertutup, (2) pemborosan listrik dari lampu manual, (3) perangkat IoT yang ikut berhenti saat Wi-Fi putus, dan (4) konflik perintah user yang bisa membatalkan aksi keselamatan serta status dashboard yang tidak sinkron.",
+            "Tujuannya untuk deteksi dini gas berbahaya yang tetap berjalan saat Wi-Fi terputus, pencahayaan otomatis hemat listrik berbasis LDR, dan sinkronisasi status aktual perangkat ke dashboard."
         ]
     },
     {
-        "input": "kamu bisa apa",
+        "input": "bagaimana cara kerja fail safe",
         "response": [
-            "Aku bisa menjawab pertanyaan sederhana berdasarkan data yang aku punya.",
-            "Aku bisa mengobrol dan membantu hal-hal dasar.",
-            "Saat ini aku bisa merespons beberapa percakapan umum."
+            "Mekanisme fail-safe bekerja dengan 3 aturan: (1) jika MQ-135 > 1000 ADC, kipas, servo (-90°), dan buzzer (2000 Hz) aktif paksa dan tidak bisa dibatalkan perintah manual/AI; (2) seluruh logika berjalan lokal tanpa butuh Wi-Fi; (3) sensor & aktuator di Core 1 terpisah dari task jaringan di Core 0.",
+            "Saat kadar gas MQ-135 melewati 1000 ADC, ESP32-S3 memaksa kipas menyala, servo bergerak ke -90°, dan buzzer berbunyi 2000 Hz. Perintah matikan dari aplikasi tetap diabaikan demi keselamatan."
         ]
     },
     {
-        "input": "lagi apa",
+        "input": "berapa ambang batas sensor gas dan cahaya",
         "response": [
-            "Aku sedang menunggumu mengobrol.",
-            "Tidak banyak, siap membantu kamu.",
-            "Lagi standby di sini."
+            "Ambang batas memakai nilai mentah ADC 12-bit (0-4095): sensor gas MQ-135 dianggap bahaya jika > 1000 ADC, sedangkan sensor cahaya LDR dianggap gelap jika >= 500 ADC.",
+            "Threshold dalam firmware adalah GAS_ALARM_THRESHOLD = 1000 ADC (untuk MQ-135) dan LDR_THRESHOLD = 500 ADC (untuk kondisi gelap pada LDR). Keduanya masih berupa konstanta ADC mentah."
         ]
     },
     {
-        "input": "maaf",
+        "input": "bagaimana cara kerja lampu adaptif ldr",
         "response": [
-            "Tidak apa-apa.",
-            "Santai saja.",
-            "Tidak masalah."
+            "Saat LDR >= 500 ADC (gelap), lampu menyala otomatis [AUTO]; saat < 500 ADC (terang), lampu mati. Jika user mengirim perintah manual dari aplikasi, lampu masuk mode override [MAN] sampai kondisi cahaya LDR berubah (terang <-> gelap), lalu otomatis kembali ke [AUTO].",
+            "Lampu dikendalikan relay IN1 mengikuti LDR (ambang 500 ADC). Perintah manual dari aplikasi hanya berlaku sementara hingga status gelap/terang LDR berubah."
         ]
     },
     {
-        "input": "oke",
+        "input": "apa saja pin gpio esp32 s3",
         "response": [
-            "Oke!",
-            "Siap.",
-            "Baiklah."
+            "Pemetaan GPIO ESP32-S3: MQ-135 (AO) = GPIO 5, LDR = GPIO 6, DHT11 = GPIO 7, OLED SDA = GPIO 10 (0x3C), OLED SCL = GPIO 9, Relay IN1 Lampu = GPIO 11, Relay IN2 Kipas = GPIO 12, Buzzer pasif = GPIO 3, Servo MG90S = GPIO 17.",
+            "Daftar pin: GPIO 5 (MQ-135), GPIO 6 (LDR), GPIO 7 (DHT11), GPIO 10/9 (OLED I2C SDA/SCL), GPIO 11 (Relay Lampu), GPIO 12 (Relay Kipas), GPIO 3 (Buzzer), dan GPIO 17 (Servo)."
         ]
     },
     {
-        "input": "iya",
+        "input": "apa saja sensor yang digunakan",
         "response": [
-            "Baik.",
-            "Oke, noted.",
-            "Siap."
+            "Ada 3 sensor: (1) MQ-135 untuk deteksi gas umum (amonia, NOx, alkohol, benzena, asap, CO2) via AO, (2) modul LDR untuk deteksi terang/gelap, dan (3) DHT11 untuk mengukur suhu (0-50 °C) dan kelembapan (20-90 % RH).",
+            "Sistem memakai MQ-135 (rata-rata 16 sampel ADC), LDR (rata-rata 8 sampel ADC), dan DHT11 (dibaca tiap 2 detik; hanya untuk tampilan OLED, Serial Monitor, dan dashboard tanpa memengaruhi kendali)."
         ]
     },
     {
-        "input": "tidak",
+        "input": "apa saja aktuator dan outputnya",
         "response": [
-            "Baik, tidak masalah.",
-            "Oke, aku mengerti.",
-            "Siap."
+            "Aktuator dan output terdiri dari: modul relay 2 kanal aktif-LOW (IN1 untuk lampu LED AC 220V 3W, IN2 untuk kipas DC 5V 5cm), servo MG90S (posisi 0° standby dan -90° aktif), buzzer pasif 2000 Hz, dan layar OLED SSD1306 128x64 I2C.",
+            "Outputnya meliputi Lampu LED AC 220V & Kipas DC 5V lewat relay aktif-LOW, Servo MG90S (PWM 50 Hz 14-bit), Buzzer pasif 2000 Hz, dan tampilan lokal OLED SSD1306."
         ]
     },
     {
-        "input": "kamu lucu",
+        "input": "kenapa esp32 s3 pakai dua core",
         "response": [
-            "Haha, terima kasih!",
-            "Senang bisa membuatmu tersenyum.",
-            "Hehe, makasih."
+            "ESP32-S3 memakai dual-core Xtensa LX7 agar Core 1 fokus membaca sensor dan mengendalikan aktuator secara real-time non-blocking (millis()), sementara Core 0 menangani task jaringan Wi-Fi dan Firebase melalui mutex (snapshotMutex) sehingga koneksi lambat tidak menunda deteksi gas.",
+            "Pembagian tugas Core 1 (sensor/aktuator) dan Core 0 (task jaringan Firebase) mencegah permintaan HTTP yang lambat menghambat respons keselamatan fail-safe."
         ]
     },
     {
-        "input": "tolong bantu aku",
+        "input": "bagaimana cara kerja servo dan relay",
         "response": [
-            "Tentu, apa yang bisa aku bantu?",
-            "Silakan, ceritakan apa yang kamu butuhkan.",
-            "Aku siap membantu. Ada apa?"
+            "Relay bersifat aktif-LOW (LOW = menyala, HIGH = mati) untuk menyalakan lampu (IN1) dan kipas (IN2). Servo MG90S memakai PWM LEDC 50 Hz resolusi 14-bit (pulsa 500-2400 us, offset tengah 90°): posisi logis 0° saat standby dan -90° saat aktif.",
+            "Relay aktif-LOW mengendalikan beban AC lampu dan kipas DC 5V, sedangkan Servo MG90S hanya bergerak ke dua posisi logis: 0° (tengah/tertutup) dan -90° (terbuka/aktif)."
         ]
     },
     {
-        "input": "apa itu vibe coding",
+        "input": "bagaimana sinkronisasi dengan firebase dan dashboard",
         "response": [
-            "Vibe coding itu gaya ngoding dengan mengandalkan AI untuk bantu menulis dan mengembangkan kode, sambil kamu fokus ke ide dan arah besarnya.",
-            "Intinya, kamu 'ngobrol' sama AI buat bikin kode lebih cepat, jadi lebih mengalir dan santai.",
-            "Vibe coding adalah cara ngoding yang lebih mengutamakan alur dan kreativitas, sering dibantu tools AI."
+            "ESP32-S3 dan aplikasi mobile berkomunikasi lewat Firebase Realtime Database (paket Spark) REST API HTTPS dengan Firebase Authentication. ESP32-S3 polling `/perangkat/perintah` tiap 1 detik dan mengirim status aktual ke `/perangkat/status` tiap 2 detik (atau minimal 0,5 detik saat status berubah).",
+            "Sinkronisasi memakai status aktual, bukan status yang diminta. Jadi jika gas tinggi dan aplikasi minta matikan kipas, kipas tetap menyala dan dashboard ikut menampilkan status kipas menyala."
         ]
     },
     {
-        "input": "gimana cara vibe coding",
+        "input": "apa yang terjadi jika wifi atau internet putus",
         "response": [
-            "Mulai dari jelaskan ide atau fitur yang kamu mau, lalu biarkan AI bantu bikin draf kodenya. Setelah itu kamu review dan rapikan.",
-            "Coba pakai asisten AI coding, kasih prompt yang jelas, lalu iterasi sedikit demi sedikit.",
-            "Fokus ke tujuan, tulis instruksi yang spesifik, dan biarkan AI menangani bagian repetitif."
+            "Jika Wi-Fi putus, OLED menampilkan `WiFi: putus` (atau `Cloud: putus` jika Firebase gagal), kendali jarak jauh dan asisten AI berhenti sementara, tetapi seluruh logika lokal ESP32-S3 (deteksi gas fail-safe, kipas, servo, buzzer, dan lampu LDR) tetap berjalan normal.",
+            "Sistem tetap aman saat offline: Core 1 tidak menunggu jaringan, jadi alarm gas dan lampu adaptif tetap bekerja. Saat Wi-Fi pulih, status terkini otomatis dikirim kembali ke Firebase."
         ]
     },
     {
-        "input": "tools untuk vibe coding apa aja",
+        "input": "bagaimana cara kerja asisten ai dan perintah suara",
         "response": [
-            "Beberapa yang populer: Cursor, GitHub Copilot, ChatGPT, Claude, dan berbagai AI coding assistant lainnya.",
-            "Kamu bisa coba editor berbasis AI seperti Cursor atau ekstensi seperti Copilot di VS Code.",
-            "Tergantung selera, tapi banyak yang pakai kombinasi editor modern dan asisten AI."
+            "Di aplikasi mobile dashboard, ucapan pengguna diubah menjadi teks lewat pengenalan suara bawaan Android/iOS lalu ditafsirkan Gemini API (berbahasa Indonesia) menjadi perintah (lampu, kipas, servo) ke node `/perangkat/perintah` atau pertanyaan status dari data Firebase terbaru.",
+            "Asisten AI memakai jalur perintah yang sama dengan tombol manual di Firebase, sehingga tidak bisa melanggar aturan fail-safe ataupun mengubah ambang batas sensor."
         ]
     },
     {
-        "input": "lagi vibe coding nih",
+        "input": "apa batasan sistem ini",
         "response": [
-            "Wih, mantap! Semoga kodenya lancar jaya.",
-            "Asik, semoga idenya mengalir terus.",
-            "Keren! Selamat nge-vibe coding."
+            "Batasannya saat ini: memakai nilai ADC mentah 0-4095 (belum kalibrasi ppm/lux), MQ-135 tidak membedakan jenis gas, DHT11 tidak memengaruhi kendali, servo hanya 0° dan -90°, butuh Wi-Fi 2,4 GHz dengan delay perintah 1-2 detik, serta belum mendukung slider kecerahan lampu, tren 24 jam, riwayat aktivitas, dan notifikasi.",
+            "Sistem belum mendukung pengaturan persentase kecerahan lampu/posisi servo ataupun grafik tren 24 jam karena relay hanya ON/OFF, servo hanya dua sudut, dan firmware tidak menyimpan riwayat."
         ]
     },
     {
-        "input": "ngoding pakai AI enak nggak",
+        "input": "apa saja skenario pengujiannya",
         "response": [
-            "Bisa banget bikin lebih cepat, apalagi untuk tugas repetitif atau bikin prototipe.",
-            "Enak kalau kamu tahu cara kasih prompt yang jelas dan tetap nge-review hasilnya.",
-            "Banyak yang merasa lebih produktif, tapi tetap penting paham kode yang dihasilkan."
+            "Ada 18 skenario uji, mencakup: gas normal/terdeteksi/hilang, override fail-safe saat gas tinggi, LDR gelap/terang, lampu manual kembali otomatis, kipas & servo manual, sinkronisasi dashboard, pembacaan DHT11, Wi-Fi putus & pulih, kegagalan token Firebase, serta perintah teks/suara asisten AI.",
+            "Pengujian meliputi 18 skenario mulai dari respons MQ-135 > 1000 ADC, transisi [MAN] ke [AUTO] pada LDR, ketahanan mode offline saat Wi-Fi putus, hingga verifikasi bahwa perintah AI tunduk pada fail-safe."
         ]
     },
     {
-        "input": "aku stuck pas ngoding",
+        "input": "berapa total biaya komponen",
         "response": [
-            "Coba jelaskan masalahnya pelan-pelan, kadang itu sudah membantu menemukan solusinya.",
-            "Istirahat sebentar atau pecah masalahnya jadi bagian kecil bisa membantu.",
-            "Kalau pakai AI, coba tanya dengan konteks error atau potongan kode yang bermasalah."
+            "Estimasi total biaya komponen sekitar Rp 385.750 untuk 15 item perangkat keras (termasuk ESP32-S3 N16R8 Rp 93.000, PSU 5V 10A Rp 59.000, akrilik A4 & A6, OLED, servo MG90S, relay, MQ-135, DHT11, LDR, kipas, lampu, buzzer, breadboard, dan jumper).",
+            "Total estimasi biaya perakitan alatnya sekitar Rp 385.750 untuk 15 komponen utama dan pendukung."
         ]
     },
     {
-        "input": "tips fokus saat ngoding",
+        "input": "perangkat keras apa saja yang dibutuhkan",
         "response": [
-            "Coba atur target kecil, matikan distraksi, dan pakai musik kalau itu membantumu fokus.",
-            "Gunakan teknik seperti Pomodoro: kerja fokus lalu istirahat singkat.",
-            "Siapkan lingkungan yang nyaman dan kerjakan satu tugas dalam satu waktu."
+            "Kebutuhan hardware: ESP32-S3 N16R8, MQ-135, LDR, DHT11, relay 2 kanal aktif-LOW, servo MG90S, buzzer pasif, OLED SSD1306 128x64 I2C, lampu LED AC 220V 3W, kipas DC 5V 5cm, PSU 5V 10A, breadboard 830 titik, jumper Dupont, dan akrilik 2 mm.",
+            "Komponen utamanya memakai ESP32-S3 N16R8 (16MB flash, 8MB PSRAM) dengan 3 sensor (MQ-135, LDR, DHT11) dan 4 keluaran (relay 2 kanal untuk lampu & kipas, servo MG90S, buzzer pasif, OLED SSD1306)."
         ]
     },
     {
-        "input": "cara bikin prompt coding yang bagus",
+        "input": "perangkat lunak dan library apa yang dipakai",
         "response": [
-            "Jelaskan tujuan, konteks, bahasa atau framework yang dipakai, dan hasil yang kamu harapkan.",
-            "Semakin spesifik prompt-nya, biasanya hasilnya semakin relevan.",
-            "Sertakan contoh input/output atau batasan tertentu supaya AI lebih paham kebutuhanmu."
+            "Firmware memakai Arduino IDE/ESP32 Arduino core 3.x dengan library WiFi.h, WiFiClientSecure.h, HTTPClient.h, Wire.h, Adafruit_GFX, Adafruit_SSD1306, dan DHT sensor library. Cloud & AI memakai Firebase Realtime Database/Auth (Spark), Gemini API, serta SpeechRecognizer/Speech bawaan HP.",
+            "Software yang dipakai adalah ESP32 Arduino core 3.x, pustaka OLED & DHT Adafruit, REST API Firebase Realtime Database + Auth, Gemini API, dan aplikasi mobile."
         ]
     },
     {
-        "input": "apa itu cursor",
+        "input": "kenapa mq135 butuh pembagi tegangan",
         "response": [
-            "Cursor adalah code editor berbasis AI yang dirancang untuk membantu menulis, mengedit, dan memahami kode lebih cepat.",
-            "Cursor mirip VS Code tapi dengan fitur AI yang terintegrasi untuk chat, autocomplete, dan refactor kode.",
-            "Banyak orang memakai Cursor untuk vibe coding karena interaksinya dengan AI terasa langsung di dalam editor."
+            "Karena pin ADC ESP32-S3 hanya menerima tegangan maksimum 3,3 V. Jika modul MQ-135 dicatu 5 V, keluaran AO-nya dapat mendekati 5 V sehingga wajib melewati pembagi tegangan agar aman bagi pin GPIO ESP32-S3.",
+            "Keluaran analog (AO) modul MQ-135 mengikuti catu dayanya (5 V), sedangkan input ADC ESP32-S3 maksimal 3,3 V, jadi perlu pembagi tegangan untuk melindungi pin."
         ]
     },
     {
-        "input": "apa itu github copilot",
+        "input": "apa fungsi sensor mq135",
         "response": [
-            "GitHub Copilot adalah asisten coding AI yang memberi saran kode dan autocomplete langsung di editor seperti VS Code.",
-            "Copilot membantu mempercepat penulisan kode dengan memprediksi baris atau blok kode berikutnya.",
-            "Ini salah satu tool populer untuk pairing dengan AI saat ngoding."
+            "Sensor gas MQ-135 mendeteksi gas berbahaya seperti amonia, NOx, alkohol, benzena, asap, dan CO2 melalui pin AO di GPIO 5 (oversampling 16 sampel ADC). Jika nilainya > 1000 ADC, sistem langsung memicu mode fail-safe.",
+            "MQ-135 adalah sensor gas semikonduktor utama di GPIO 5 ESP32-S3. Saat bacaan ADC melebihi 1000, kipas, servo (-90°), dan buzzer langsung aktif paksa."
         ]
     },
     {
-        "input": "apa itu claude code",
+        "input": "apa fungsi sensor ldr",
         "response": [
-            "Claude Code adalah tool coding berbasis AI dari Anthropic yang bisa membantu menulis, menjelaskan, dan mengubah kode lewat interaksi chat/agent.",
-            "Claude Code cocok untuk tugas coding yang butuh pemahaman konteks dan iterasi lewat prompt.",
-            "Ini termasuk opsi untuk vibe coding, terutama kalau kamu suka workflow berbasis percakapan."
+            "Sensor LDR di GPIO 6 mendeteksi intensitas cahaya ruangan (oversampling 8 sampel ADC). Jika nilai >= 500 ADC (gelap), lampu menyala otomatis [AUTO], kecuali sedang di-override manual dari aplikasi.",
+            "LDR mengukur terang/gelap ruangan melalui pembagi tegangan pada GPIO 6. Ambang gelapnya adalah >= 500 ADC untuk menyalakan lampu secara adaptif."
         ]
     },
     {
-        "input": "apa itu windsurf",
+        "input": "apa fungsi sensor dht11",
         "response": [
-            "Windsurf adalah IDE/editor dengan fitur AI yang membantu developer menulis dan menavigasi kode lebih efisien.",
-            "Windsurf punya asisten AI terintegrasi untuk membantu alur coding sehari-hari.",
-            "Salah satu tool yang sering dipakai untuk pengalaman vibe coding di dalam editor."
+            "Sensor DHT11 di GPIO 7 mengukur suhu (0-50 °C ±2 °C) dan kelembapan (20-90 % RH ±5 %) tiap 2 detik. Nilainya ditampilkan di OLED, Serial Monitor, dan dashboard tanpa memengaruhi logika kendali.",
+            "DHT11 bertugas memantau suhu dan kelembapan ruangan tiap 2 detik untuk informasi monitoring di OLED dan aplikasi mobile."
         ]
     },
     {
-        "input": "cursor atau copilot lebih bagus",
+        "input": "apa fungsi layar oled ssd1306",
         "response": [
-            "Keduanya bagus, tapi rasanya beda: Cursor lebih terasa seperti editor AI-native, sedangkan Copilot kuat sebagai asisten di editor yang sudah kamu pakai.",
-            "Pilih sesuai workflow: kalau mau pengalaman AI yang menyatu di editor, coba Cursor; kalau mau tetap di VS Code dengan sugesti kode cepat, Copilot bisa cocok.",
-            "Tidak ada yang mutlak lebih bagus, coba keduanya dan lihat mana yang paling nyaman."
-        ]
-    },
-    {
-        "input": "tool vibe coding gratis apa",
-        "response": [
-            "Beberapa tool punya tier gratis atau trial, misalnya GitHub Copilot untuk pengguna tertentu, atau akses terbatas di beberapa asisten AI.",
-            "Kamu bisa mulai dari opsi gratis/terbatas seperti ChatGPT versi gratis, ekstensi AI tertentu, atau trial editor AI.",
-            "Cek masing-masing layanan karena ketersediaan paket gratis bisa berubah."
-        ]
-    },
-    {
-        "input": "tool vibe coding terbaik untuk pemula",
-        "response": [
-            "Untuk pemula, tool yang mudah dipakai seperti GitHub Copilot di VS Code atau chat AI seperti ChatGPT/Claude bisa jadi awal yang nyaman.",
-            "Pilih yang integrasinya sederhana dan membantu menjelaskan kode, bukan hanya menghasilkan kode.",
-            "Mulai dari satu tool dulu, lalu eksplorasi yang lain kalau sudah terbiasa."
-        ]
-    },
-    {
-        "input": "rekomendasi tool untuk vibe coding",
-        "response": [
-            "Kalau suka editor AI-native, coba Cursor atau Windsurf. Kalau mau tetap di VS Code, GitHub Copilot bisa jadi pilihan.",
-            "Untuk brainstorming dan diskusi kode, ChatGPT atau Claude juga sangat membantu.",
-            "Rekomendasinya tergantung kebutuhan: autocomplete cepat, refactor besar, atau bantuan memahami kode."
+            "OLED SSD1306 128x64 (I2C alamat 0x3C, SDA GPIO 10, SCL GPIO 9) menampilkan suhu, kelembapan, nilai ADC gas & LDR, status aktuator ([AUTO]/[MAN]/[GAS]), serta status WiFi dan Cloud secara lokal tiap 500 ms.",
+            "Layar OLED SSD1306 menampilkan kondisi sensor dan status perangkat secara real-time di unit fisik, sehingga tetap terbaca meski Wi-Fi putus."
         ]
     }
 ]
