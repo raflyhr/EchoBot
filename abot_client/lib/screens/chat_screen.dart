@@ -34,7 +34,7 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   late final AbotService _service;
   late final bool _ownsService;
-  late AbotConfig _config;
+  late final AbotConfig _config;
 
   final List<ChatMessage> _messages = [];
   final TextEditingController _textController = TextEditingController();
@@ -70,15 +70,16 @@ class _ChatScreenState extends State<ChatScreen> {
     super.dispose();
   }
 
-  Future<void> _verifyConnection() async {
+  Future<bool> _verifyConnection() async {
     setState(() => _connectionState = _ConnectionState.checking);
     final ok = await _service.checkConnection(_config);
-    if (!mounted) return;
+    if (!mounted) return ok;
     setState(() {
       _connectionState = ok
           ? _ConnectionState.connected
           : _ConnectionState.offline;
     });
+    return ok;
   }
 
   void _scrollToBottom() {
@@ -155,21 +156,24 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Future<void> _openSettings() async {
-    final updated = await showModalBottomSheet<AbotConfig>(
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (context) =>
-          SettingsSheet(initialConfig: _config, service: _service),
+      builder: (context) => SettingsSheet(
+        isConnected: _connectionState != _ConnectionState.offline,
+        isDarkMode: widget.isDarkMode,
+        showQuickBar: _showQuickBar,
+        hasMessages: _messages.isNotEmpty,
+        onCheckConnection: _verifyConnection,
+        onToggleTheme: widget.onToggleTheme,
+        onToggleQuickBar: () => setState(() => _showQuickBar = !_showQuickBar),
+        onClearChat: _clearChat,
+      ),
     );
-
-    if (updated != null && mounted) {
-      setState(() => _config = updated);
-      await _verifyConnection();
-    }
   }
 
   void _clearChat() {
@@ -192,8 +196,8 @@ class _ChatScreenState extends State<ChatScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: isDark
-                ? const [Color(0xFF0B0F19), Color(0xFF101626)]
-                : const [Color(0xFFF5F7FB), Color(0xFFEEF2FF)],
+                ? const [Color(0xFF0A0A0A), Color(0xFF121212)]
+                : const [Color(0xFFF4FAF6), Color(0xFFE7F3EC)],
           ),
         ),
         child: SafeArea(
@@ -260,7 +264,7 @@ class _ChatScreenState extends State<ChatScreen> {
       elevation: 0,
       scrolledUnderElevation: 1,
       backgroundColor: isDark
-          ? const Color(0xFF0E1322)
+          ? const Color(0xFF111111)
           : Colors.white.withValues(alpha: 0.92),
       titleSpacing: 16,
       title: Row(
@@ -334,9 +338,9 @@ class _ChatScreenState extends State<ChatScreen> {
             icon: const Icon(Icons.delete_sweep_rounded),
           ),
         IconButton(
-          tooltip: 'Pengaturan Server',
+          tooltip: 'Info & Preferensi',
           onPressed: _openSettings,
-          icon: const Icon(Icons.tune_rounded),
+          icon: const Icon(Icons.info_outline_rounded),
         ),
         const SizedBox(width: 4),
       ],
@@ -360,7 +364,7 @@ class _ChatScreenState extends State<ChatScreen> {
             return ActionChip(
               avatar: Icon(item.icon, size: 16, color: theme.colorScheme.primary),
               label: Text(item.prompt, style: const TextStyle(fontSize: 12.5)),
-              backgroundColor: isDark ? const Color(0xFF171D2F) : Colors.white,
+              backgroundColor: isDark ? const Color(0xFF1A1A1A) : Colors.white,
               side: BorderSide(
                 color: isDark
                     ? Colors.white.withValues(alpha: 0.1)
@@ -383,7 +387,7 @@ class _ChatScreenState extends State<ChatScreen> {
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF171D2F) : Colors.white,
+          color: isDark ? const Color(0xFF1A1A1A) : Colors.white,
           borderRadius: BorderRadius.circular(26),
           border: Border.all(
             color: isDark
@@ -432,8 +436,13 @@ class _ChatScreenState extends State<ChatScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: canSend
-                          ? const LinearGradient(
-                              colors: [Color(0xFF4F46E5), Color(0xFF06B6D4)],
+                          ? LinearGradient(
+                              colors: isDark
+                                  ? const [Color(0xFFF5F5F5), Color(0xFFD4D4D4)]
+                                  : const [
+                                      Color(0xFF1B4332),
+                                      Color(0xFF2D6A4F),
+                                    ],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             )
@@ -459,7 +468,9 @@ class _ChatScreenState extends State<ChatScreen> {
                           : Icon(
                               Icons.arrow_upward_rounded,
                               color: canSend
-                                  ? Colors.white
+                                  ? (isDark
+                                        ? const Color(0xFF111111)
+                                        : Colors.white)
                                   : theme.colorScheme.onSurface.withValues(
                                       alpha: 0.4,
                                     ),

@@ -146,5 +146,39 @@ void main() {
       await tester.pump(const Duration(milliseconds: 550));
       expect(finished, isTrue);
     });
+
+    testWidgets('membuka modal Info & Preferensi ramah pengguna tanpa opsi developer', (
+      tester,
+    ) async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'timestamp': '2026-12-02 11:22:00',
+            'message': 'OK',
+            'input': 'halo',
+            'response': 'Halo!',
+          }),
+          200,
+        );
+      });
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ChatScreen(
+            service: AbotService(client: mockClient),
+            isDarkMode: true,
+            onToggleTheme: () {},
+            checkConnectionOnInit: false,
+          ),
+        ),
+      );
+
+      await tester.tap(find.byTooltip('Info & Preferensi'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Info & Preferensi EcoBot'), findsOneWidget);
+      expect(find.text('API Key'), findsNothing);
+      expect(find.text('Endpoint URL'), findsNothing);
+    });
   });
 }

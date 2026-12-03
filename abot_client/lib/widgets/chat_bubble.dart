@@ -59,6 +59,7 @@ class ChatBubble extends StatelessWidget {
   }
 
   Widget _buildUserBubble(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final maxBubbleWidth = MediaQuery.sizeOf(context).width * 0.72;
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
@@ -79,11 +80,18 @@ class ChatBubble extends StatelessWidget {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF4F46E5), Color(0xFF7C3AED)],
+                    gradient: LinearGradient(
+                      colors: isDark
+                          ? const [Color(0xFF2D2D2D), Color(0xFF1F1F1F)]
+                          : const [Color(0xFF1B4332), Color(0xFF2D6A4F)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
+                    border: isDark
+                        ? Border.all(
+                            color: Colors.white.withValues(alpha: 0.12),
+                          )
+                        : null,
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(20),
                       topRight: Radius.circular(20),
@@ -92,7 +100,10 @@ class ChatBubble extends StatelessWidget {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF4F46E5).withValues(alpha: 0.25),
+                        color: (isDark
+                                ? Colors.black
+                                : const Color(0xFF1B4332))
+                            .withValues(alpha: isDark ? 0.32 : 0.22),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -134,7 +145,7 @@ class ChatBubble extends StatelessWidget {
         ? (isDark
             ? const Color(0xFF331822)
             : const Color(0xFFFEF2F2))
-        : (isDark ? const Color(0xFF171D2F) : Colors.white);
+        : (isDark ? const Color(0xFF161616) : Colors.white);
 
     final Color borderColor = isError
         ? theme.colorScheme.error.withValues(alpha: 0.45)
