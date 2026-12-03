@@ -71,12 +71,11 @@ class AbotService {
       res = await _client.get(uri).timeout(timeout);
     } on TimeoutException {
       throw const AbotException(
-        'Koneksi timeout. Pastikan server PHP sedang berjalan.',
+        'Koneksi timeout. Periksa jaringan Anda lalu coba lagi.',
       );
     } catch (e) {
-      throw AbotException(
-        'Tidak dapat terhubung ke server (${uri.host}). '
-        'Pastikan backend PHP aktif atau cek pengaturan URL.',
+      throw const AbotException(
+        'Tidak dapat terhubung ke asisten. Periksa koneksi jaringan Anda.',
       );
     }
 

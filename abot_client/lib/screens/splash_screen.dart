@@ -138,14 +138,14 @@ class _SplashScreenState extends State<SplashScreen>
             end: Alignment.bottomRight,
             colors: isDark
                 ? const [
-                    Color(0xFF081410),
-                    Color(0xFF0C1722),
-                    Color(0xFF0B0F19),
+                    Color(0xFF090909),
+                    Color(0xFF111111),
+                    Color(0xFF161616),
                   ]
                 : const [
                     Color(0xFFF3FAF5),
                     Color(0xFFE9F5EE),
-                    Color(0xFFF5F7FB),
+                    Color(0xFFF3F8F4),
                   ],
           ),
         ),
@@ -158,8 +158,10 @@ class _SplashScreenState extends State<SplashScreen>
                 right: -70,
                 child: _AmbientGlow(
                   size: 260,
-                  color: const Color(0xFF2D6A4F)
-                      .withValues(alpha: isDark ? 0.22 : 0.12),
+                  color: (isDark
+                          ? Colors.white
+                          : const Color(0xFF2D6A4F))
+                      .withValues(alpha: isDark ? 0.08 : 0.12),
                 ),
               ),
               Positioned(
@@ -167,8 +169,10 @@ class _SplashScreenState extends State<SplashScreen>
                 left: -80,
                 child: _AmbientGlow(
                   size: 280,
-                  color: const Color(0xFF06B6D4)
-                      .withValues(alpha: isDark ? 0.14 : 0.09),
+                  color: (isDark
+                          ? const Color(0xFFA3A3A3)
+                          : const Color(0xFF40916C))
+                      .withValues(alpha: isDark ? 0.07 : 0.10),
                 ),
               ),
               Center(
@@ -193,13 +197,17 @@ class _SplashScreenState extends State<SplashScreen>
                                     _PulseRing(
                                       progress: _pulseController.value,
                                       maxSize: 174,
-                                      color: const Color(0xFF34D399),
+                                      color: isDark
+                                          ? const Color(0xFFD4D4D4)
+                                          : const Color(0xFF34D399),
                                     ),
                                     _PulseRing(
                                       progress:
                                           (_pulseController.value + 0.5) % 1.0,
                                       maxSize: 174,
-                                      color: const Color(0xFF2D6A4F),
+                                      color: isDark
+                                          ? const Color(0xFF737373)
+                                          : const Color(0xFF2D6A4F),
                                     ),
                                   ],
                                 );
@@ -229,7 +237,7 @@ class _SplashScreenState extends State<SplashScreen>
                                 colors: isDark
                                     ? const [
                                         Color(0xFFFFFFFF),
-                                        Color(0xFFA7F3D0),
+                                        Color(0xFFA3A3A3),
                                       ]
                                     : const [
                                         Color(0xFF1B4332),
@@ -286,12 +294,18 @@ class _SplashScreenState extends State<SplashScreen>
                                   child: Container(
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(999),
-                                      gradient: const LinearGradient(
-                                        colors: [
-                                          Color(0xFF2D6A4F),
-                                          Color(0xFF10B981),
-                                          Color(0xFF06B6D4),
-                                        ],
+                                      gradient: LinearGradient(
+                                        colors: isDark
+                                            ? const [
+                                                Color(0xFF737373),
+                                                Color(0xFFD4D4D4),
+                                                Color(0xFFFFFFFF),
+                                              ]
+                                            : const [
+                                                Color(0xFF1B4332),
+                                                Color(0xFF2D6A4F),
+                                                Color(0xFF52B788),
+                                              ],
                                       ),
                                     ),
                                   ),

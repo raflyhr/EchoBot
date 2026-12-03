@@ -28,14 +28,35 @@ class _AbotAppState extends State<AbotApp> {
   @override
   Widget build(BuildContext context) {
     final lightScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF4F46E5),
+      seedColor: const Color(0xFF2D6A4F),
       brightness: Brightness.light,
+      primary: const Color(0xFF1F513B),
+      secondary: const Color(0xFF2D6A4F),
+      surface: const Color(0xFFF6FAF7),
     );
 
-    final darkScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF6366F1),
-      brightness: Brightness.dark,
-      surface: const Color(0xFF121827),
+    const darkScheme = ColorScheme.dark(
+      primary: Color(0xFFE5E5E5),
+      onPrimary: Color(0xFF111111),
+      primaryContainer: Color(0xFF262626),
+      onPrimaryContainer: Color(0xFFF5F5F5),
+      secondary: Color(0xFFA3A3A3),
+      onSecondary: Color(0xFF111111),
+      secondaryContainer: Color(0xFF242424),
+      onSecondaryContainer: Color(0xFFE5E5E5),
+      surface: Color(0xFF141414),
+      onSurface: Color(0xFFF3F3F3),
+      surfaceContainerLowest: Color(0xFF0A0A0A),
+      surfaceContainerLow: Color(0xFF121212),
+      surfaceContainer: Color(0xFF181818),
+      surfaceContainerHigh: Color(0xFF1F1F1F),
+      surfaceContainerHighest: Color(0xFF262626),
+      outline: Color(0xFF333333),
+      outlineVariant: Color(0xFF242424),
+      error: Color(0xFFFCA5A5),
+      onError: Color(0xFF450A0A),
+      errorContainer: Color(0xFF3B1D22),
+      onErrorContainer: Color(0xFFFECACA),
     );
 
     return MaterialApp(
@@ -45,12 +66,12 @@ class _AbotAppState extends State<AbotApp> {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: lightScheme,
-        scaffoldBackgroundColor: const Color(0xFFF5F7FB),
+        scaffoldBackgroundColor: const Color(0xFFF3F8F4),
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
         colorScheme: darkScheme,
-        scaffoldBackgroundColor: const Color(0xFF0B0F19),
+        scaffoldBackgroundColor: const Color(0xFF0A0A0A),
       ),
       home: AnimatedSwitcher(
         duration: const Duration(milliseconds: 520),

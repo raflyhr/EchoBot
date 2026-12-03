@@ -162,7 +162,7 @@ class WelcomeHero extends StatelessWidget {
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          'Server PHP belum terdeteksi. Pastikan `index.php` berjalan atau cek menu Pengaturan.',
+                          'Asisten sedang offline. Periksa koneksi jaringan Anda lalu coba cek ulang.',
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: isDark
                                 ? const Color(0xFFFDE68A)
@@ -228,7 +228,7 @@ class _PromptCard extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     return Material(
-      color: isDark ? const Color(0xFF151B2C) : Colors.white,
+      color: isDark ? const Color(0xFF161616) : Colors.white,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
