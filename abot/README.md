@@ -1,6 +1,6 @@
-# abot
+# abot — Backend Echo Bot
 
-Server chatbot sederhana untuk pembelajaran. Client mengirim pertanyaan lewat parameter GET `input` beserta API key pada parameter `key`, lalu server membalas dengan JSON berisi jawaban yang paling mirip dari basis pengetahuan `data.json`.
+Server chatbot sederhana untuk **Echo Bot** (berbasis pembelajaran). Client mengirim pertanyaan lewat parameter GET `input` beserta API key pada parameter `key`, lalu server membalas dengan JSON berisi jawaban yang paling mirip dari basis pengetahuan `data.json`.
 
 ## Struktur file
 
@@ -82,12 +82,18 @@ curl "http://localhost/abot/index.php?key=qna-st407&input=halo"
   `trim` → huruf kecil (`strtolower`) → hapus **semua spasi** (`\s+` → kosong) → buang `. , ? !`.
   Contoh: `" Halo, apa kabar? "` → `"haloapakabar"`.
 
-- **`get_response($input, $qna)`** (`funcs.php:27-45`)
-  1. Normalisasi input user.
-  2. Loop semua entri di `data.json`, normalisasi juga tiap `input` pola.
-  3. Hitung kemiripan dengan `similar_text()`; persentasenya ditampung di `$simscore`.
-  4. Simpan indeks dengan skor tertinggi (`$idxmax`).
-  5. Ambil `response` milik entri itu (berupa array), lalu pilih **satu secara acak** dengan `random_int()`.
+- **`tokenize_meaningful($text)`** (`funcs.php:31-64`)
+  Menyatukan istilah teknis (`mq-135` → `mq135`, `esp32-s3` → `esp32s3`, `fail-safe` → `failsafe`, `wi-fi` → `wifi`, `ssd-1306` → `ssd1306`), memecah kata alfanumerik, lalu membuang stopword umum bahasa Indonesia dan token dengan panjang < 2 karakter.
+
+- **`get_out_of_context_response()`** (`funcs.php:66-74`)
+  Mengembalikan salah satu dari 3 pesan fallback **Echo Bot** saat pertanyaan pengguna di luar topik atau tidak mencapai ambang skor.
+
+- **`get_response($input, $qna)`** (`funcs.php:76-128`)
+  1. Normalisasi & tokenisasi input user. Jika kosong, langsung kembalikan `get_out_of_context_response()`.
+  2. Loop semua entri di `data.json`, hitung `similar_text()` terhadap pola ternormalisasi serta hitung jumlah token bermakna yang cocok (`$matchedCount`, termasuk pencocokan substring untuk token panjang >= 4).
+  3. Jika `$simscore >= 72.0`, skor = `$simscore + ($matchedCount * 5.0)`. Jika di bawah 72% tetapi ada token cocok dengan cakupan input `>= 0.4` atau `$matchedCount >= 2`, hitung skor gabungan cakupan token dan `similar_text()`.
+  4. Jika skor tertinggi `< 60.0` (atau tidak ada yang cocok), kembalikan `get_out_of_context_response()`.
+  5. Ambil `response` milik entri terbaik (berupa array), lalu pilih **satu secara acak** dengan `random_int()`.
 
 - **`scoredump()`** (`funcs.php:13-18`)
   Helper debug: cetak skor kemiripan semua entri. **Tidak dipakai** oleh `index.php`.
@@ -114,6 +120,12 @@ Satu pertanyaan pola punya beberapa variasi jawaban agar bot tidak monoton.
 - Mencetak hasil `get_response()` — jadi ini hanya untuk mencoba logika tanpa lewat HTTP.
 
 Jalankan dengan:
+
+```bash
+php -S 0.0.0.0:8000
+```
+
+Atau untuk pengujian CLI tanpa HTTP:
 
 ```bash
 php test.php

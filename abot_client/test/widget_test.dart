@@ -101,8 +101,8 @@ void main() {
         ),
       );
 
-      expect(find.text('Hai, aku EcoBot!'), findsOneWidget);
-      expect(find.text('Apa itu EcoBot?'), findsOneWidget);
+      expect(find.text('Hai, aku Echo Bot!'), findsOneWidget);
+      expect(find.text('Apa itu Echo Bot?'), findsOneWidget);
       expect(find.text('Cara kerja fail-safe?'), findsOneWidget);
       expect(composerQuickPrompts, hasLength(8));
 
@@ -125,7 +125,7 @@ void main() {
   });
 
   group('SplashScreen', () {
-    testWidgets('menampilkan logo EcoBot dan memanggil onFinished setelah selesai', (
+    testWidgets('menampilkan logo Echo Bot dan memanggil onFinished setelah selesai', (
       tester,
     ) async {
       var finished = false;
@@ -140,7 +140,7 @@ void main() {
       );
 
       expect(find.byType(EcoBotLogo), findsOneWidget);
-      expect(find.text('EcoBot'), findsOneWidget);
+      expect(find.text('Echo Bot'), findsOneWidget);
       expect(finished, isFalse);
 
       await tester.pump(const Duration(milliseconds: 550));
@@ -176,7 +176,7 @@ void main() {
       await tester.tap(find.byTooltip('Info & Preferensi'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Info & Preferensi EcoBot'), findsOneWidget);
+      expect(find.text('Info & Preferensi Echo Bot'), findsOneWidget);
       expect(find.text('API Key'), findsNothing);
       expect(find.text('Endpoint URL'), findsNothing);
     });

@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../widgets/ecobot_logo.dart';
 
-/// Layar pembuka (splash screen) beranimasi saat aplikasi EcoBot dibuka.
+/// Layar pembuka (splash screen) beranimasi saat aplikasi Echo Bot dibuka.
 class SplashScreen extends StatefulWidget {
   final VoidCallback onFinished;
   final Duration duration;
@@ -246,7 +246,7 @@ class _SplashScreenState extends State<SplashScreen>
                               ).createShader(bounds);
                             },
                             child: Text(
-                              'EcoBot',
+                              'Echo Bot',
                               style: theme.textTheme.displaySmall?.copyWith(
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: -0.8,

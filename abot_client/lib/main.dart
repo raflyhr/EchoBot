@@ -60,7 +60,7 @@ class _AbotAppState extends State<AbotApp> {
     );
 
     return MaterialApp(
-      title: 'EcoBot Assistant',
+      title: 'Echo Bot Assistant',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
       theme: ThemeData(
