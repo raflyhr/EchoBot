@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Preset alamat endpoint backend `abot` untuk berbagai cara menjalankan server.
+/// Preset alamat endpoint backend `echobot` untuk berbagai cara menjalankan server.
 class EndpointPreset {
   final String label;
   final String url;
@@ -8,7 +8,7 @@ class EndpointPreset {
   const EndpointPreset({required this.label, required this.url});
 }
 
-/// Konfigurasi koneksi ke API server `abot` (`index.php`).
+/// Konfigurasi koneksi ke API server `echobot` (`index.php`).
 class AbotConfig {
   final String endpointUrl;
   final String apiKey;
@@ -26,8 +26,8 @@ class AbotConfig {
       url: 'http://localhost:8000/index.php',
     ),
     EndpointPreset(
-      label: 'Laragon / Apache (localhost/abot)',
-      url: 'http://localhost/abot/index.php',
+      label: 'Laragon / Apache (localhost/echobot)',
+      url: 'http://localhost/echobot/index.php',
     ),
     EndpointPreset(
       label: 'Android Emulator (10.0.2.2:8000)',

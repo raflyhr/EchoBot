@@ -1,4 +1,4 @@
-# abot — Backend Echo Bot
+# echobot — Backend Echo Bot
 
 Server chatbot sederhana untuk **Echo Bot** (berbasis pembelajaran). Client mengirim pertanyaan lewat parameter GET `input` beserta API key pada parameter `key`, lalu server membalas dengan JSON berisi jawaban yang paling mirip dari basis pengetahuan `data.json`.
 
@@ -38,7 +38,7 @@ GET /index.php?key=qna-st407&input=halo
 Dengan `curl`:
 
 ```bash
-curl "http://localhost/abot/index.php?key=qna-st407&input=halo"
+curl "http://localhost/echobot/index.php?key=qna-st407&input=halo"
 ```
 
 ### Respons error
