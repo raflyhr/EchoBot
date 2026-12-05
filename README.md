@@ -3,8 +3,8 @@
 **Echo Bot** adalah aplikasi chatbot Q&A (backend PHP + frontend Flutter multi-platform) untuk menjawab pertanyaan seputar sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis **ESP32-S3**.
 
 Sistem ini terdiri dari dua komponen utama:
-1. **Backend API (`abot/`)** — Server REST sederhana berbasis PHP (`index.php`, `funcs.php`, `data.json`) yang mencocokkan pertanyaan pengguna dengan basis pengetahuan JSON.
-2. **Frontend Client (`abot_client/`)** — Aplikasi Flutter (Web, Android, Desktop) dengan splash screen beranimasi, tema gelap/terang, tombol pertanyaan cepat, indikator status koneksi, serta modal info & preferensi.
+1. **Backend API (`echobot/`)** — Server REST sederhana berbasis PHP (`index.php`, `funcs.php`, `data.json`) yang mencocokkan pertanyaan pengguna dengan basis pengetahuan JSON.
+2. **Frontend Client (`echobot_client/`)** — Aplikasi Flutter (Web, Android, Desktop) dengan splash screen beranimasi, tema gelap/terang, tombol pertanyaan cepat, indikator status koneksi, serta modal info & preferensi.
 
 ---
 
@@ -12,8 +12,8 @@ Sistem ini terdiri dari dua komponen utama:
 - [Arsitektur & Alur Kerja](#arsitektur--alur-kerja)
 - [Struktur Direktori](#struktur-direktori)
 - [Prasyarat](#prasyarat)
-- [Menjalankan Backend (`abot/`)](#menjalankan-backend-abot)
-- [Menjalankan Frontend (`abot_client/`)](#menjalankan-frontend-abot_client)
+- [Menjalankan Backend (`echobot/`)](#menjalankan-backend-echobot)
+- [Menjalankan Frontend (`echobot_client/`)](#menjalankan-frontend-echobot_client)
 - [Akses dari HP (Jaringan Wi-Fi / LAN)](#akses-dari-hp-jaringan-wi-fi--lan)
 - [Dokumentasi API Backend](#dokumentasi-api-backend)
 - [Basis Pengetahuan & Logika Pencocokan](#basis-pengetahuan--logika-pencocokan)
@@ -26,7 +26,7 @@ Sistem ini terdiri dari dua komponen utama:
 
 ```
 ┌──────────────────────────┐        GET /index.php?key=...&input=...        ┌──────────────────────────┐
-│   Echo Bot Client        │ ─────────────────────────────────────────────► │   PHP Backend (abot/)    │
+│   Echo Bot Client        │ ─────────────────────────────────────────────► │   PHP Backend (echobot/) │
 │   (Flutter Web / Mobile) │ ◄───────────────────────────────────────────── │   index.php + funcs.php  │
 └──────────────────────────┘        JSON {timestamp, message, response}     └────────────┬─────────────┘
                                                                                          │ membaca
@@ -39,7 +39,7 @@ Sistem ini terdiri dari dua komponen utama:
 1. Saat aplikasi dibuka, `SplashScreen` menampilkan logo dan animasi selama 2,4 detik sebelum berpindah ke `ChatScreen`.
 2. `ChatScreen` otomatis menentukan URL endpoint melalui `AbotConfig.defaults()` dan memeriksa koneksi ke backend dengan mengirim input `'halo'`.
 3. Saat pengguna mengirim pertanyaan (ketik manual atau lewat kartu/chip pertanyaan cepat), `AbotService.sendMessage()` mengirim HTTP `GET` dengan parameter `key` dan `input` (timeout 10 detik).
-4. `abot/index.php` memvalidasi method, parameter, dan API key (`qna-st407`), lalu memanggil `get_response()` di `abot/funcs.php` untuk memilih jawaban terbaik dari `abot/data.json`.
+4. `echobot/index.php` memvalidasi method, parameter, dan API key (`qna-st407`), lalu memanggil `get_response()` di `echobot/funcs.php` untuk memilih jawaban terbaik dari `echobot/data.json`.
 
 ---
 
@@ -48,13 +48,13 @@ Sistem ini terdiri dari dua komponen utama:
 ```text
 D:\EcoBot\
 ├── README.md                          # Dokumentasi utama proyek Echo Bot
-├── abot\                              # Backend PHP API & basis pengetahuan
+├── echobot\                           # Backend PHP API & basis pengetahuan
 │   ├── index.php                      # Endpoint HTTP GET (CORS, validasi, JSON output)
 │   ├── funcs.php                      # Normalisasi teks, tokenisasi, dan pencocokan skor
 │   ├── data.json                      # Basis pengetahuan Q&A (33 entri pola & variasi jawaban)
 │   ├── test.php                       # Klien uji CLI interaktif (php test.php)
 │   └── README.md                      # Dokumentasi teknis khusus backend
-└── abot_client\                       # Frontend Flutter (Web, Android, Windows, dll.)
+└── echobot_client\                    # Frontend Flutter (Web, Android, Windows, dll.)
     ├── lib\
     │   ├── main.dart                  # Entry point (AbotApp), tema terang/gelap, routing splash -> chat
     │   ├── config\
@@ -91,23 +91,23 @@ D:\EcoBot\
 ## Prasyarat
 
 - **PHP 8.x** (teruji pada PHP 8.3.37 CLI/built-in server; menggunakan fungsi `str_contains()` dari PHP 8+)
-- **Flutter SDK** & **Dart SDK** (`^3.12.2` sesuai `abot_client/pubspec.yaml`)
+- **Flutter SDK** & **Dart SDK** (`^3.12.2` sesuai `echobot_client/pubspec.yaml`)
 - **Browser modern** / perangkat Android untuk melihat tampilan client
 
 ---
 
-## Menjalankan Backend (`abot/`)
+## Menjalankan Backend (`echobot/`)
 
 Untuk penggunaan lokal di PC saja:
 
 ```powershell
-php -S localhost:8000 -t D:\EcoBot\abot
+php -S localhost:8000 -t D:\EcoBot\echobot
 ```
 
 Untuk bisa diakses dari perangkat lain di jaringan Wi-Fi yang sama (HP, emulator, dll.), bind ke `0.0.0.0`:
 
 ```powershell
-php -S 0.0.0.0:8000 -t D:\EcoBot\abot
+php -S 0.0.0.0:8000 -t D:\EcoBot\echobot
 ```
 
 Uji endpoint backend:
@@ -118,12 +118,12 @@ curl "http://localhost:8000/index.php?key=qna-st407&input=apa%20itu%20echo%20bot
 
 ---
 
-## Menjalankan Frontend (`abot_client/`)
+## Menjalankan Frontend (`echobot_client/`)
 
 ### 1. Mode Development (Desktop / Browser PC)
 
 ```powershell
-cd D:\EcoBot\abot_client
+cd D:\EcoBot\echobot_client
 flutter pub get
 flutter run -d chrome
 ```
@@ -131,9 +131,9 @@ flutter run -d chrome
 ### 2. Build Web & Jalankan Static Server
 
 ```powershell
-cd D:\EcoBot\abot_client
+cd D:\EcoBot\echobot_client
 flutter build web --no-pub
-php -S 0.0.0.0:8080 -t D:\EcoBot\abot_client\build\web
+php -S 0.0.0.0:8080 -t D:\EcoBot\echobot_client\build\web
 ```
 
 Lalu buka `http://localhost:8080` di browser PC.
@@ -142,7 +142,7 @@ Lalu buka `http://localhost:8080` di browser PC.
 
 ## Akses dari HP (Jaringan Wi-Fi / LAN)
 
-`AbotConfig.defaults()` di [abot_config.dart](file:///D:/EcoBot/abot_client/lib/config/abot_config.dart#L39-L55) mendeteksi host web secara otomatis saat berjalan di browser (`kIsWeb`):
+`AbotConfig.defaults()` di [abot_config.dart](file:///D:/EcoBot/echobot_client/lib/config/abot_config.dart#L39-L55) mendeteksi host web secara otomatis saat berjalan di browser (`kIsWeb`):
 
 ```dart
 endpointUrl: '$scheme://${Uri.base.host}:8000/index.php'
@@ -155,11 +155,11 @@ Artinya, jika Anda membuka web client lewat IP LAN laptop (misalnya `http://<IP-
 2. Cek IPv4 lokal PC dengan menjalankan `ipconfig` di PowerShell/CMD (lihat bagian `Wireless LAN adapter Wi-Fi` → `IPv4 Address`, contoh: `192.168.100.117`).
 3. Jalankan server backend pada `0.0.0.0:8000`:
    ```powershell
-   php -S 0.0.0.0:8000 -t D:\EcoBot\abot
+   php -S 0.0.0.0:8000 -t D:\EcoBot\echobot
    ```
 4. Jalankan server web frontend pada `0.0.0.0:8080`:
    ```powershell
-   php -S 0.0.0.0:8080 -t D:\EcoBot\abot_client\build\web
+   php -S 0.0.0.0:8080 -t D:\EcoBot\echobot_client\build\web
    ```
 5. Buka browser di HP dan kunjungi:
    ```text
@@ -206,7 +206,7 @@ Artinya, jika Anda membuka web client lewat IP LAN laptop (misalnya `http://<IP-
 
 ## Basis Pengetahuan & Logika Pencocokan
 
-### 1. Format `abot/data.json`
+### 1. Format `echobot/data.json`
 Berisi 33 entri Q&A seputar sapaan dan topik sistem ESP32-S3 (cara kerja fail-safe, ambang batas MQ-135 & LDR, lampu adaptif, pemetaan GPIO, sensor DHT11, OLED SSD1306, aktuator relay/servo/buzzer, arsitektur dual-core, sinkronisasi Firebase, mode offline Wi-Fi, asisten AI/suara, batasan sistem, skenario uji, dan estimasi biaya komponen).
 
 Setiap entri berbentuk:
@@ -220,7 +220,7 @@ Setiap entri berbentuk:
 }
 ```
 
-### 2. Algoritma Pencocokan (`abot/funcs.php`)
+### 2. Algoritma Pencocokan (`echobot/funcs.php`)
 - `normalize($input)`: ubah ke huruf kecil, hapus seluruh spasi (`\s+`), serta hapus tanda baca `.`, `,`, `?`, `!`.
 - `tokenize_meaningful($text)`: menyatukan istilah teknis (`mq-135` → `mq135`, `esp32-s3` → `esp32s3`, `fail-safe` → `failsafe`, `wi-fi` → `wifi`, `ssd-1306` → `ssd1306`), membuang stopword bahasa Indonesia dan token < 2 karakter.
 - `get_response($input, $qna)`:
@@ -235,10 +235,10 @@ Setiap entri berbentuk:
 
 ### 1. Uji Widget & Service Flutter
 ```powershell
-cd D:\EcoBot\abot_client
+cd D:\EcoBot\echobot_client
 flutter test --no-pub
 ```
-Mencakup 5 skenario di [widget_test.dart](file:///D:/EcoBot/abot_client/test/widget_test.dart):
+Mencakup 5 skenario di [widget_test.dart](file:///D:/EcoBot/echobot_client/test/widget_test.dart):
 - Pengiriman `GET` dengan `key` & `input` serta parsing respons `200`.
 - Penanganan `AbotException` saat API key salah (`401`).
 - Alur sambutan `ChatScreen` hingga mengirim prompt dan menerima balasan.
@@ -247,7 +247,7 @@ Mencakup 5 skenario di [widget_test.dart](file:///D:/EcoBot/abot_client/test/wid
 
 ### 2. Uji CLI Backend PHP
 ```powershell
-cd D:\EcoBot\abot
+cd D:\EcoBot\echobot
 php test.php
 ```
 Ketik pertanyaan di terminal untuk menguji pencocokan `data.json` secara langsung; ketik `/exit` untuk keluar.
@@ -264,4 +264,4 @@ Ketik pertanyaan di terminal untuk menguji pencocokan `data.json` secara langsun
   - Pastikan backend PHP juga berjalan di port `8000` pada `0.0.0.0:8000`.
   - Buka modal **Info & Preferensi Echo Bot** (ikon `i` di kanan atas) lalu tekan **Cek Ulang**.
 - **Logo tidak muncul / menampilkan ikon fallback:**
-  - Pastikan file `abot_client/assets/logo/logo.png` tersedia dan terdaftar pada `pubspec.yaml` (`assets: - assets/logo/`).
+  - Pastikan file `echobot_client/assets/logo/logo.png` tersedia dan terdaftar pada `pubspec.yaml` (`assets: - assets/logo/`).
