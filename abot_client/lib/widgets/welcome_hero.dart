@@ -18,7 +18,7 @@ class QuickPromptItem {
 const List<QuickPromptItem> defaultQuickPrompts = [
   QuickPromptItem(
     category: 'Ringkasan',
-    prompt: 'Apa itu EcoBot?',
+    prompt: 'Apa itu Echo Bot?',
     icon: Icons.memory_rounded,
   ),
   QuickPromptItem(
@@ -119,7 +119,7 @@ class WelcomeHero extends StatelessWidget {
               const EcoBotLogo(size: 82, showGlow: true),
               const SizedBox(height: 20),
               Text(
-                'Hai, aku EcoBot!',
+                'Hai, aku Echo Bot!',
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.5,

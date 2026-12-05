@@ -2,44 +2,44 @@
     {
         "input": "halo",
         "response": [
-            "Halo! Aku EcoBot, asisten sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
-            "Hai! Ada yang ingin kamu tanyakan seputar sistem ESP32-S3 EcoBot?",
+            "Halo! Aku Echo Bot, asisten sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
+            "Hai! Ada yang ingin kamu tanyakan seputar sistem ESP32-S3 Echo Bot?",
             "Halo, senang bisa membantu! Silakan tanya soal sensor, fail-safe, pin ESP32-S3, atau cara kerja alatnya."
         ]
     },
     {
         "input": "hai",
         "response": [
-            "Hai! Silakan tanya apa saja seputar sistem EcoBot berbasis ESP32-S3.",
+            "Hai! Silakan tanya apa saja seputar sistem Echo Bot berbasis ESP32-S3.",
             "Halo! Aku siap menjelaskan cara kerja fail-safe, sensor, pin GPIO, maupun dashboard Firebase-nya."
         ]
     },
     {
         "input": "apa kabar",
         "response": [
-            "Baik! Sistem siap membantumu menjelaskan cara kerja EcoBot berbasis ESP32-S3.",
+            "Baik! Sistem siap membantumu menjelaskan cara kerja Echo Bot berbasis ESP32-S3.",
             "Kabar baik! Yuk bahas sistem otomasi fail-safe dan pencahayaan adaptif ESP32-S3."
         ]
     },
     {
         "input": "siapa namamu",
         "response": [
-            "Namaku EcoBot, asisten Q&A untuk sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
-            "Aku EcoBot, asisten pintar seputar sistem monitoring udara dan lampu adaptif berbasis ESP32-S3."
+            "Namaku Echo Bot, asisten Q&A untuk sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
+            "Aku Echo Bot, asisten pintar seputar sistem monitoring udara dan lampu adaptif berbasis ESP32-S3."
         ]
     },
     {
         "input": "kamu siapa",
         "response": [
-            "Aku EcoBot, asisten informasi untuk sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
-            "Aku EcoBot, chatbot yang siap menjelaskan sensor, logika fail-safe, pin GPIO, dan integrasi Firebase pada alat ini."
+            "Aku Echo Bot, asisten informasi untuk sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3.",
+            "Aku Echo Bot, chatbot yang siap menjelaskan sensor, logika fail-safe, pin GPIO, dan integrasi Firebase pada alat ini."
         ]
     },
     {
         "input": "terima kasih",
         "response": [
             "Sama-sama! Senang bisa membantu.",
-            "Dengan senang hati! Jika masih ada pertanyaan soal sistem EcoBot, silakan tanya lagi."
+            "Dengan senang hati! Jika masih ada pertanyaan soal sistem Echo Bot, silakan tanya lagi."
         ]
     },
     {
@@ -52,15 +52,15 @@
     {
         "input": "selamat pagi",
         "response": [
-            "Selamat pagi! Ada yang ingin ditanyakan tentang sistem ESP32-S3 EcoBot?",
+            "Selamat pagi! Ada yang ingin ditanyakan tentang sistem ESP32-S3 Echo Bot?",
             "Pagi! Siap membantu membahas sensor, fail-safe, atau cara kerja dashboard."
         ]
     },
     {
         "input": "selamat siang",
         "response": [
-            "Selamat siang! Silakan tanya apa saja seputar sistem EcoBot.",
-            "Siang! Aku siap membantu menjelaskan arsitektur atau komponen EcoBot."
+            "Selamat siang! Silakan tanya apa saja seputar sistem Echo Bot.",
+            "Siang! Aku siap membantu menjelaskan arsitektur atau komponen Echo Bot."
         ]
     },
     {
@@ -71,10 +71,10 @@
         ]
     },
     {
-        "input": "apa itu ecobot",
+        "input": "apa itu echo bot",
         "response": [
-            "EcoBot adalah sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3 yang terintegrasi dengan dashboard real-time.",
-            "EcoBot menggabungkan deteksi gas berbahaya (MQ-135), pencahayaan otomatis (LDR), pemantauan suhu/kelembapan (DHT11), layar OLED lokal, serta kontrol dan monitoring jarak jauh lewat Firebase."
+            "Echo Bot adalah sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3 yang terintegrasi dengan dashboard real-time.",
+            "Echo Bot menggabungkan deteksi gas berbahaya (MQ-135), pencahayaan otomatis (LDR), pemantauan suhu/kelembapan (DHT11), layar OLED lokal, serta kontrol dan monitoring jarak jauh lewat Firebase."
         ]
     },
     {

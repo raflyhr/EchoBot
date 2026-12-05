@@ -278,7 +278,7 @@ class _ChatScreenState extends State<ChatScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'EcoBot Assistant',
+                'Echo Bot Assistant',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
               InkWell(
@@ -415,7 +415,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 minLines: 1,
                 maxLines: 4,
                 decoration: InputDecoration(
-                  hintText: 'Tulis pertanyaan untuk EcoBot...',
+                  hintText: 'Tulis pertanyaan untuk Echo Bot...',
                   hintStyle: TextStyle(
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
                   ),

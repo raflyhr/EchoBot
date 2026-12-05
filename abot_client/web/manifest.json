@@ -1,6 +1,6 @@
 {
-    "name": "EcoBot",
-    "short_name": "EcoBot",
+    "name": "Echo Bot",
+    "short_name": "Echo Bot",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

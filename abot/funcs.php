@@ -65,9 +65,9 @@ function tokenize_meaningful($text) {
 
 function get_out_of_context_response() {
 	$fallbacks = [
-		"Maaf, aku EcoBot—asisten yang dilatih khusus untuk menjawab pertanyaan seputar sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3. Silakan tanyakan soal sensor, mekanisme fail-safe, pin GPIO, atau integrasi dashboard-nya, ya!",
-		"Mohon maaf, pertanyaan tersebut di luar topik yang aku pahami. Aku hanya dilatih untuk membantu seputar sistem EcoBot (sensor MQ-135, LDR, DHT11, fail-safe, aktuator, dan dashboard Firebase).",
-		"Wah, itu di luar topik pengetahuanku! Aku adalah asisten AI khusus sistem pintar ESP32-S3 EcoBot. Coba tanyakan tentang cara kerja fail-safe, pemetaan pin, atau komponen alatnya, ya."
+		"Maaf, aku Echo Bot—asisten yang dilatih khusus untuk menjawab pertanyaan seputar sistem otomasi fail-safe kualitas udara dan pencahayaan adaptif berbasis ESP32-S3. Silakan tanyakan soal sensor, mekanisme fail-safe, pin GPIO, atau integrasi dashboard-nya, ya!",
+		"Mohon maaf, pertanyaan tersebut di luar topik yang aku pahami. Aku hanya dilatih untuk membantu seputar sistem Echo Bot (sensor MQ-135, LDR, DHT11, fail-safe, aktuator, dan dashboard Firebase).",
+		"Wah, itu di luar topik pengetahuanku! Aku adalah asisten AI khusus sistem pintar ESP32-S3 Echo Bot. Coba tanyakan tentang cara kerja fail-safe, pemetaan pin, atau komponen alatnya, ya."
 	];
 
 	return $fallbacks[random_int(0, count($fallbacks) - 1)];
